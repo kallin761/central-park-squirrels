@@ -14,6 +14,10 @@ from pathlib import Path
 
 st.set_page_config(page_title="Central Park Squirrel Explorer", layout="wide")
 
+# Path to the CSV, built from this file's own folder so it works both locally
+# and on Streamlit Cloud (which runs the app from the repo root).
+DATA_PATH = Path(__file__).parent / "data" / "squirrels.csv"
+
 # Columns that hold True/False behaviors, with friendly labels for the UI.
 BEHAVIORS = {
     "running": "Running",
@@ -25,7 +29,7 @@ BEHAVIORS = {
 
 
 @st.cache_data
-def load_data(path="data/squirrels.csv"):
+def load_data(path=DATA_PATH):
     """Read the CSV and clean the columns, and fills in for missing data"""
     df = pd.read_csv(path)
 
